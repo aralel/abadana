@@ -27,15 +27,37 @@ p{margin:0 0 1em}
 .muted{color:var(--ink-soft)}
 .small{font:14px/1.5 var(--sans);color:var(--ash)}
 
-/* Navigation */
+/* Navigation: links and languages inline on wide screens, one menu button on phones */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;padding:10px 14px;border-radius:8px;background:var(--gold);color:#1a1410;font:600 15px/1 var(--sans)}
+.skip:focus{top:12px}
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:21px;font-weight:600}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px;padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:21px;font-weight:600;margin-inline-end:auto}
 .brand img{width:34px;height:34px;border-radius:8px}
-.links{display:flex;flex-wrap:wrap;gap:2px 4px;font:15px/1 var(--sans)}
-.links a{color:var(--ink-soft);text-decoration:none;padding:12px 10px;border-radius:8px}
-.links a:hover{color:var(--ink);background:var(--soil)}
-.links a[aria-current=page]{color:var(--gold-lit)}
+.links,.languages,.menu-panel nav{display:flex;gap:2px 4px;font:15px/1 var(--sans)}
+.links a,.languages a,.menu-panel a{color:var(--ink-soft);text-decoration:none;padding:12px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover,.languages a:hover,.menu-panel a:hover{color:var(--ink);background:var(--soil)}
+.links a[aria-current=page],.menu-panel a[aria-current=page]{color:var(--gold-lit)}
+.languages{padding-inline-start:10px;border-inline-start:1px solid var(--rule)}
+.languages a,.menu-languages a{font-size:14px}
+.languages a[aria-current],.menu-languages a[aria-current]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.menu{display:none;position:relative;border:0!important}
+.menu summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;padding:0;font-size:0}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after,.menu[open] summary::after{content:none;display:none}
+.menu summary span,.menu summary span::before,.menu summary span::after{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);position:relative;transition:transform .2s,opacity .2s}
+.menu summary span::before,.menu summary span::after{content:"";position:absolute;inset-inline-start:0}
+.menu summary span::before{top:-6px}
+.menu summary span::after{top:6px}
+.menu[open] summary span{background:transparent}
+.menu[open] summary span::before{transform:translateY(6px) rotate(45deg)}
+.menu[open] summary span::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-panel{position:fixed;inset-inline:0;top:64px;max-height:calc(100dvh - 64px);overflow:auto;padding:8px max(5vw,16px) 20px;background:var(--deep);border-bottom:1px solid var(--rule);box-shadow:0 24px 40px rgba(0,0,0,.5)}
+.menu-panel nav{flex-direction:column;gap:0}
+.menu-panel nav a{font-size:18px;padding:15px 4px;border-radius:0;border-bottom:1px solid var(--rule)}
+.menu-panel .menu-languages{flex-direction:row;gap:8px;margin-top:16px}
+.menu-panel .menu-languages a{border:0;padding:10px 14px;border-radius:999px;font-size:15px}
+@media(max-width:860px){.links,.languages{display:none}.menu{display:block}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--gold);color:#1a1410;font:600 17px/1 var(--sans);text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35)}
@@ -52,7 +74,7 @@ p{margin:0 0 1em}
 .hero .meta{margin-top:16px}
 .dig{position:relative;border-radius:18px;padding:3px;background:linear-gradient(145deg,var(--gold-lit),#8a6a22 60%,var(--gold));box-shadow:0 40px 80px rgba(0,0,0,.55)}
 .dig img{border-radius:15px}
-.dig figcaption{position:absolute;left:18px;bottom:-34px;font:14px/1.4 var(--sans);color:var(--ash)}
+.dig figcaption{position:absolute;inset-inline-start:18px;bottom:-34px;font:14px/1.4 var(--sans);color:var(--ash)}
 @media(prefers-reduced-motion:no-preference){.dig{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
 
 /* Steps with phone captures */
@@ -64,7 +86,7 @@ p{margin:0 0 1em}
 
 /* The nine strata */
 .strata{background:var(--deep)}
-.layers{margin-top:36px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.layers{list-style:none;padding:0;margin:36px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .layer{display:grid;grid-template-columns:4.5em minmax(0,1.3fr) minmax(0,2fr);gap:16px;align-items:baseline;padding:16px clamp(16px,3vw,32px);background:color-mix(in srgb,var(--soil) calc(100% - var(--d) * 9%),#000);border-top:1px solid rgba(0,0,0,.35)}
 .layer:first-child{border-top:0}
 .layer .n{font:600 15px/1 var(--sans);color:var(--gold)}
@@ -79,7 +101,7 @@ p{margin:0 0 1em}
 .feature p{color:var(--ink-soft);margin:0}
 
 /* Closing call */
-.closing{background:linear-gradient(var(--deep),var(--ground));text-align:left}
+.closing{background:linear-gradient(var(--deep),var(--ground));text-align:start}
 .closing .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
 .closing img{width:112px;height:112px;border-radius:26px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .closing p{color:var(--ink-soft);margin:8px 0 0}
@@ -93,13 +115,13 @@ p{margin:0 0 1em}
 .doc h2{font-size:clamp(26px,3vw,32px);margin:56px 0 16px;padding-top:8px}
 .doc h2:first-child{margin-top:0}
 .doc h3{margin:30px 0 10px}
-.doc ul,.doc ol{padding-left:1.3em;margin:0 0 1em}
+.doc ul,.doc ol,.lesson ul,.lesson ol{padding-inline-start:1.3em;margin:0 0 1em}
 .doc li{margin-bottom:.45em}
 .doc li::marker{color:var(--gold)}
 .doc .updated{font:14px/1.5 var(--sans);color:var(--ash)}
 .table-wrap{overflow-x:auto;margin:0 0 1.4em;border-radius:10px;box-shadow:inset 0 0 0 1px var(--rule)}
 table{border-collapse:collapse;width:100%;font:15px/1.45 var(--sans)}
-th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--rule)}
+th,td{text-align:start;vertical-align:top;padding:12px 14px;border-top:1px solid var(--rule)}
 thead th{border-top:0;color:var(--gold-lit);font-weight:600;background:rgba(0,0,0,.2)}
 .address{font-style:normal;padding:18px 22px;border-radius:10px;background:var(--soil);margin:0 0 1em}
 
@@ -110,7 +132,7 @@ thead th{border-top:0;color:var(--gold-lit);font-weight:600;background:rgba(0,0,
 .lesson .phone{border-radius:26px;padding:3px;background:var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden;aspect-ratio:660/1000}
 .lesson .phone img{border-radius:23px;width:100%;height:100%;object-fit:cover;object-position:top}
 .strata-list{display:grid;gap:12px;margin:18px 0}
-.strata-list div{padding:14px 16px;border-radius:10px;background:var(--soil);border-left:3px solid var(--gold)}
+.strata-list div{padding:14px 16px;border-radius:10px;background:var(--soil);border-inline-start:3px solid var(--gold)}
 .strata-list b{color:var(--ink);font-weight:600}
 
 /* FAQ */
@@ -125,7 +147,8 @@ details .answer{padding:0 2px 20px;color:var(--ink-soft)}
 /* Footer */
 footer{background:var(--deep);border-top:1px solid var(--rule);font:15px/1.6 var(--sans);color:var(--ash)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:28px}
-footer h4{margin:0 0 10px;font:600 15px/1.3 var(--sans);color:var(--ink)}
+footer h2{margin:0 0 10px;font:600 15px/1.3 var(--sans);letter-spacing:0;color:var(--ink)}
+footer .brand{margin-bottom:10px}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
 footer a{color:var(--ash);text-decoration:none}
@@ -135,7 +158,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .dig{max-width:560px}
 .steps{grid-template-columns:minmax(0,1fr)}
-.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.step{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
 .step h3{margin-top:4px}
 .lesson{grid-template-columns:minmax(0,1fr) 180px}
 footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -146,12 +169,28 @@ body{font-size:16px}
 .links a{padding:10px 8px}
 .layer{grid-template-columns:3em minmax(0,1fr);gap:4px 12px}
 .layer .t{grid-column:2}
-.step{grid-template-columns:110px minmax(0,1fr)}
-.lesson{grid-template-columns:minmax(0,1fr)}
-.lesson .phone{max-width:240px}
+.steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 18px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{display:block;flex:0 0 78%;scroll-snap-align:center}
+.step .phone{max-width:none}
+.step h3{margin-top:18px}
+.hero .actions .btn{flex:1 1 100%;justify-content:center}
+.lesson{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:32px}
+.lesson .phone{width:min(220px,62%);margin-inline:auto}
+.toc{gap:6px}
+.toc a{padding:9px 12px;font-size:14px}
+.doc-head p{font-size:17px}
+.layer .k{font-size:19px}
 .closing .wrap{grid-template-columns:minmax(0,1fr)}
 .closing img{width:84px;height:84px;border-radius:20px}
 summary{font-size:18px}
 table{font-size:13px}
 th,td{padding:8px 10px}
 }
+
+/* Farsi: right to left, with a Naskh/Arabic-script system face. Letter-spacing breaks cursive joining, so it is off. */
+:root:lang(fa){--serif:"Vazirmatn","SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI","Tahoma",serif;--sans:"Vazirmatn","SF Arabic","Geeza Pro","Segoe UI","Tahoma",system-ui,sans-serif}
+:lang(fa) h1,:lang(fa) h2,:lang(fa) h3{letter-spacing:0;line-height:1.35}
+:lang(fa) body{line-height:1.9}
+[dir=rtl] .menu-panel,[dir=rtl] .bar{direction:rtl}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
