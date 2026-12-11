@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Abadana</title>
+<meta name="claude:search" content="A step-by-step tutorial for Abadana, the capture-only chess puzzle: the goal, how pieces capture, what the dig reveals under each square, restarting, hints, the notebook, the later chapters, and how to install the TestFlight beta. Each lesson sits beside a screenshot from the game.">
+<meta name="description" content="Learn Abadana: every move is a capture, each piece may capture twice, and every square you leave is dug open. A step-by-step guide with screenshots.">
+<meta name="theme-color" content="#120e0b">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon-512.png" alt="">Abadana</a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="tutorial.html" aria-current="page">How to play</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band doc-head">
+    <div class="wrap">
+      <h1>How to play</h1>
+      <p>Abadana takes a minute to learn and a while to master. The game shows the rules in an animated sample on first launch; this page covers the same ground and the chapters beyond it.</p>
+      <nav class="toc" aria-label="Lessons">
+        <a href="#goal">The goal</a><a href="#capture">Capturing</a><a href="#dig">The dig</a><a href="#restart">Restart</a><a href="#hints">Hints</a><a href="#notebook">Notebook</a><a href="#later">Later chapters</a><a href="#install">Install the beta</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <article class="lesson" id="goal">
+        <div>
+          <h2>The goal: one piece left</h2>
+          <p>Each board is a six-by-six plot of earth with bronze chess pieces on it. There is no opponent: every piece is yours.</p>
+          <p>Capture until a single piece is left standing, and the board is solved. The object buried under it comes out of the ground, and you move on to the next board.</p>
+          <p class="small">From chapter IX one special piece must be the last one standing; see later chapters.</p>
+        </div>
+        <div class="phone"><img src="assets/board-ch4.jpg" width="660" height="1434" alt="A board from chapter IV with eight bronze pieces on earth squares." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="capture">
+        <div>
+          <h2>Every move is a capture</h2>
+          <ol>
+            <li>Tap a piece to pick it up. The squares it can capture on light up.</li>
+            <li>Tap one of those pieces. Yours charges across the board, square by square, and takes it.</li>
+            <li>Pieces move exactly as in chess: the knight jumps in an L, bishops run diagonally, rooks in straight lines, the queen both ways and the king one square in any direction.</li>
+            <li>A piece can never move to an empty square. If nothing can capture anything, the board is lost.</li>
+          </ol>
+          <p><strong>Each piece may capture twice.</strong> Two small marks under a piece count its captures. After the second, it greys out and can no longer move, though it can still be taken.</p>
+        </div>
+        <div class="phone"><img src="assets/strike-3.jpg" width="660" height="1434" alt="A capture landing with a burst that reads KRAK." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="dig">
+        <div>
+          <h2>The dig: what lies beneath</h2>
+          <p>Every square with a piece on it hides a stratum. When a piece leaves a square, that square is dug open and its stratum takes effect at once. Strata never change between attempts, so what you learn holds.</p>
+          <div class="strata-list">
+            <div><b>Barren.</b> Only earth. Many barren squares hold a line from the excavator's notebook.</div>
+            <div><b>Shard</b> (from chapter I). The piece that dug here becomes a different piece.</div>
+            <div><b>Cache</b> (chapter II). A buried piece comes up onto the square.</div>
+            <div><b>Collapse</b> (chapter III). The ground gives way: nothing can enter or cross the square again.</div>
+            <div><b>Token</b> (chapter IV). A survey token, found once per board. Spend tokens to look beneath a square before you dig it.</div>
+            <div><b>Passage</b> (chapter V). Two squares linked underground.</div>
+          </div>
+        </div>
+        <div class="phone"><img src="assets/tutorial.jpg" width="660" height="1434" alt="The tutorial board: a dug square at the lower left." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="restart">
+        <div>
+          <h2>Fail, restart, keep what you learned</h2>
+          <p>You are meant to fail the first time. That is how you learn the board.</p>
+          <ul>
+            <li><strong>Restart</strong> puts every piece back. It is instant and free, with no lives or energy.</li>
+            <li><strong>Undo</strong> takes back your last capture.</li>
+            <li>Squares you have dug stay dug across attempts, so each try shows you more of what is underneath.</li>
+          </ul>
+          <p>After a few attempts the mystery becomes an ordinary chess problem you can solve outright.</p>
+        </div>
+        <div class="phone"><img src="assets/strike-5.jpg" width="660" height="1434" alt="A board where the top-left square has been dug open, with a notebook line below the board." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="hints">
+        <div>
+          <h2>Hints</h2>
+          <p>The hint card under the board offers the best next move. Tap it, watch a short ad, and the move appears on the board as a glowing ghost of the piece and its path.</p>
+          <ul>
+            <li><strong>Play it for me</strong> plays the move with its full animation.</li>
+            <li>From your third attempt the card says "Stuck?" and glows.</li>
+            <li>On a lost board it restarts first, because a lost position has no best move.</li>
+          </ul>
+          <p class="small">Hints need an internet connection for the ad. If no ad is available, try again in a moment.</p>
+        </div>
+        <div class="phone"><img src="assets/hint-ch4.jpg" width="660" height="1434" alt="The hint: the bishop takes the rook, with Play it for me and Hide buttons." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="notebook">
+        <div>
+          <h2>The notebook and the chapters</h2>
+          <p>The home screen is the dig itself: nine chapters of five boards, from Darius III, the last Achaemenid king, down to Cyrus, the first. Each chapter opens with a page from the excavator's notebook.</p>
+          <p>Tap Continue to pick up where you left off, or any board you have reached. The book icon opens the notebook, which collects every object and every fragment you have dug up.</p>
+        </div>
+        <div class="phone"><img src="assets/home.jpg" width="660" height="1434" alt="The home screen: Continue, then chapter I, Darius III, with its notebook entry and five boards." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="later">
+        <div>
+          <h2>Later chapters</h2>
+          <ul>
+            <li><strong>Pawns</strong> (chapter VI) capture one square diagonally, always toward the top of the board. A Shard is the only thing that changes a pawn.</li>
+            <li><strong>Bedrock</strong> (chapter VII): the trench narrows, and dark squares of rock can't be entered or crossed.</li>
+            <li><strong>Stacked strata</strong> (chapter VIII): one square can hide more than one layer.</li>
+            <li><strong>The last piece</strong> (chapter IX): the object you came for is a piece of its own. It moves one square at a time, and it must be the one left standing.</li>
+          </ul>
+          <p>Boards grow from six pieces in chapter I to twelve in chapter IX.</p>
+        </div>
+        <div class="phone"><img src="assets/board-ch7.jpg" width="660" height="1434" alt="A board from chapter VII with two dark bedrock squares." loading="lazy"></div>
+      </article>
+
+      <article class="lesson" id="install">
+        <div>
+          <h2>Install the beta</h2>
+          <p>Abadana is in beta through Apple's TestFlight. It runs on iPhone and iPad.</p>
+          <ol>
+            <li>Install <strong>TestFlight</strong> from the App Store on your iPhone or iPad.</li>
+            <li>Open the invitation: <a href="https://testflight.apple.com/join/9X3baVMU">testflight.apple.com/join/9X3baVMU</a>.</li>
+            <li>Tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+            <li>Open Abadana from your home screen. TestFlight offers each new beta build as it arrives.</li>
+          </ol>
+          <p class="small">Beta builds expire after 90 days; TestFlight installs the next one. Send feedback from TestFlight, or write to <a href="mailto:support@aralel.com">support@aralel.com</a>.</p>
+          <div class="actions" style="margin-top:20px"><a class="btn" href="https://testflight.apple.com/join/9X3baVMU">Join the beta on TestFlight</a></div>
+        </div>
+        <div class="phone"><img src="assets/splash-3.jpg" width="660" height="1434" alt="The Abadana splash screen: a knight rising from a dug pit above the title." loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="index.html" style="margin-bottom:10px"><img src="assets/icon-512.png" alt="">Abadana</a>
+      <p>A game by Aralel GmbH, Aachen, Germany. Questions and feedback: <a href="mailto:support@aralel.com">support@aralel.com</a></p>
+      <p>&copy; 2026 Aralel GmbH</p>
+    </div>
+    <div><h4>Play</h4><ul><li><a href="https://testflight.apple.com/join/9X3baVMU">Join the beta</a></li><li><a href="tutorial.html">How to play</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="terms.html#imprint">Imprint</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
