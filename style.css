@@ -203,3 +203,25 @@ th,td{padding:8px 10px}
 /* Language switcher: flags, with the language name in title and aria-label */
 .languages a,.menu-languages a{font-size:22px;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
 .menu-panel .menu-languages a{font-size:26px}
+
+/* TestFlight badge: Apple's TestFlight icon in the same black badge shape as Google Play's */
+.store-badge{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 10px;border-radius:9px;background:#000;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px #a6a6a6;margin-block:13px}
+.store-badge:hover{background:#111;color:#fff}
+.store-badge img{width:32px;height:32px;border-radius:7px}
+.store-badge span{display:flex;flex-direction:column;line-height:1.1;text-align:start}
+.store-badge small{font:500 11px/1.2 var(--sans)}
+.store-badge strong{font:600 21px/1.1 var(--sans);letter-spacing:-.01em}
+.hero .actions .store-badge{flex:0 0 auto}
+
+/* Phones: all actions share one row, and the small print under them is hidden */
+@media(max-width:860px){
+  .hero .actions{flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:center}
+  .hero .actions .badge{flex:1.35 1 0;min-width:0}
+  .hero .actions .badge img{width:100%;height:auto;max-height:64px;object-fit:contain}
+  .hero .actions .store-badge{flex:1 1 0;min-width:0;height:42px;padding:0 8px 0 6px;gap:6px;margin-block:0;justify-content:center}
+  .hero .actions .store-badge img{width:24px;height:24px;border-radius:6px;flex:none}
+  .hero .actions .store-badge small{font-size:8px;white-space:nowrap}
+  .hero .actions .store-badge strong{font-size:14px;white-space:nowrap}
+  .hero .actions .btn.quiet{flex:0 0 auto;min-height:42px;padding:0 12px;font-size:14px;white-space:nowrap}
+  .hero .meta.small{display:none}
+}
