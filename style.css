@@ -194,3 +194,12 @@ th,td{padding:8px 10px}
 :lang(fa) body{line-height:1.9}
 [dir=rtl] .menu-panel,[dir=rtl] .bar{direction:rtl}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+
+/* Official store badges (Google Play) */
+.badge{display:inline-flex;align-items:center;line-height:0}
+.badge img{height:78px;width:auto;display:block}
+.hero .actions .badge{flex:0 0 auto}
+
+/* Language switcher: flags, with the language name in title and aria-label */
+.languages a,.menu-languages a{font-size:22px;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.menu-panel .menu-languages a{font-size:26px}

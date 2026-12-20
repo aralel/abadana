@@ -1,0 +1,23 @@
+# Abadana
+
+> Abadana is a chess puzzle with no opponent and no clock. Every move is a capture, every square a piece leaves is dug open, and 45 boards across nine chapters recover the Oxus Treasure. Free with ads, no purchases, no account. By Aralel GmbH, Aachen, Germany.
+
+Platforms: Android (Google Play), iPhone and iPad (public beta on TestFlight). The app is in English; this site is in English, German and Farsi.
+
+## Get the game
+- [Google Play](https://play.google.com/store/apps/details?id=com.aralel.abadana): Android
+- [TestFlight beta](https://testflight.apple.com/join/9X3baVMU): iPhone and iPad, iOS 17 or later
+
+## Pages (English)
+- [Home](https://abadana.aralel.com/): what the game is, screenshots, the nine chapters
+- [How to play](https://abadana.aralel.com/tutorial.html): rules, the dig, restart, hints, notebook, installing
+- [FAQ](https://abadana.aralel.com/faq.html): price, devices, ads and hints, beta, progress, privacy, contact
+- [Privacy policy](https://abadana.aralel.com/privacy.html): data the app and site handle, GDPR rights
+- [Terms and imprint](https://abadana.aralel.com/terms.html)
+
+## Other languages
+- German: https://abadana.aralel.com/de/
+- Farsi (right to left): https://abadana.aralel.com/fa/
+
+## Contact
+support@aralel.com (privacy: privacy@aralel.com)
